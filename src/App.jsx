@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Lenis from 'lenis';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -35,7 +35,6 @@ import {
 import LavaLampBgCanvas from './components/LavaLampBgCanvas';
 import Preloader from './components/Preloader';
 import Header from './components/Header';
-import StickyFooter, { EqualizerBars } from './components/StickyFooter';
 import { BoostModal, CareersModal, EnquiryModal, VideoModal } from './components/Modals';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -43,8 +42,6 @@ gsap.registerPlugin(ScrollTrigger);
 export default function App() {
   const [theme, setTheme] = useState('dark');
   const [heroDisappeared, setHeroDisappeared] = useState(false);
-  const [stickyHidden, setStickyHidden] = useState(true);
-  const [isPlayingAudio, setIsPlayingAudio] = useState(false);
   const [isBulbOn, setIsBulbOn] = useState(false);
 
   const [boostOpen, setBoostOpen] = useState(false);
@@ -57,7 +54,6 @@ export default function App() {
   const [sayHelloSent, setSayHelloSent] = useState(false);
   const [subscribeSent, setSubscribeSent] = useState(false);
 
-  const audioCtxRef = useRef(null);
   const parallaxBtnRef = useRef(null);
   const showreelBoxRef = useRef(null);
   const casesListRef = useRef(null);
@@ -67,43 +63,6 @@ export default function App() {
   useEffect(() => {
     document.body.className = `__body --theme-${theme}`;
   }, [theme]);
-
-  // Ambient Web Audio API synthesizer for Equalizer button
-  const toggleAudio = useCallback((forceState) => {
-    const nextState = typeof forceState === 'boolean' ? forceState : !isPlayingAudio;
-    if (nextState) {
-      try {
-        if (!audioCtxRef.current) {
-          const AudioCtx = window.AudioContext || window.webkitAudioContext;
-          const ctx = new AudioCtx();
-          const osc1 = ctx.createOscillator();
-          const osc2 = ctx.createOscillator();
-          const gain = ctx.createGain();
-          osc1.type = 'sine';
-          osc2.type = 'triangle';
-          osc1.frequency.value = 110;
-          osc2.frequency.value = 164.81;
-          gain.gain.value = 0.03;
-          osc1.connect(gain);
-          osc2.connect(gain);
-          gain.connect(ctx.destination);
-          osc1.start();
-          osc2.start();
-          audioCtxRef.current = ctx;
-        } else if (audioCtxRef.current.state === 'suspended') {
-          audioCtxRef.current.resume();
-        }
-        setIsPlayingAudio(true);
-      } catch {
-        setIsPlayingAudio(true);
-      }
-    } else {
-      if (audioCtxRef.current && audioCtxRef.current.state === 'running') {
-        audioCtxRef.current.suspend();
-      }
-      setIsPlayingAudio(false);
-    }
-  }, [isPlayingAudio]);
 
   // Lenis + GSAP ScrollTrigger Choreography
   useEffect(() => {
@@ -119,15 +78,13 @@ export default function App() {
     gsap.ticker.lagSmoothing(0);
 
     const ctx = gsap.context(() => {
-      // 1. Hero scroll exit & sticky footer visibility
+      // 1. Hero scroll exit
       ScrollTrigger.create({
         trigger: '#hero',
         start: 'top top',
         end: 'bottom top',
         onUpdate: (self) => {
-          const pastThreshold = self.progress > 0.08;
-          setHeroDisappeared(pastThreshold);
-          setStickyHidden(!pastThreshold && window.innerWidth >= 1024);
+          setHeroDisappeared(self.progress > 0.08);
         },
       });
 
@@ -222,15 +179,7 @@ export default function App() {
       }
     }, mainRef);
 
-    // Ensure sticky footer visible on mobile/tablet
-    const checkSticky = () => {
-      if (window.innerWidth < 1024) setStickyHidden(false);
-    };
-    checkSticky();
-    window.addEventListener('resize', checkSticky);
-
     return () => {
-      window.removeEventListener('resize', checkSticky);
       ctx.revert();
       gsap.ticker.remove(tick);
       lenis.destroy();
@@ -261,20 +210,13 @@ export default function App() {
   return (
     <div ref={mainRef}>
       <LavaLampBgCanvas theme={theme} />
-      <Preloader onFinish={(withSound) => withSound && toggleAudio(true)} />
+      <Preloader />
 
       <Header
         isShortLogo={theme === 'light'}
         onOpenBoost={() => setBoostOpen(true)}
         onOpenCareers={() => setCareersOpen(true)}
         onOpenEnquiry={() => setEnquiryOpen(true)}
-      />
-
-      <StickyFooter
-        isHidden={stickyHidden}
-        isPlaying={isPlayingAudio}
-        onToggleAudio={() => toggleAudio()}
-        onOpenBoost={() => setBoostOpen(true)}
       />
 
       {/* Cursor-following LET'S TALK button */}
@@ -313,14 +255,6 @@ export default function App() {
 
           <div className="section-hero__footer" onClick={(e) => e.stopPropagation()}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.85rem', flexWrap: 'wrap', justifyContent: 'center' }}>
-              <button
-                type="button"
-                onClick={() => toggleAudio()}
-                className={`the-audio-button ${isPlayingAudio ? 'is-playing' : ''}`}
-                aria-label="Toggle ambient audio"
-              >
-                <EqualizerBars />
-              </button>
               <a href="#works" className="button-main">
                 <span>OUR WORKS</span>
                 <span className="button-main__arrow">

@@ -24,45 +24,16 @@ export default function Preloader({ onFinish }) {
   useEffect(() => {
     const timer = setTimeout(() => {
       setDone(true);
-      onFinish?.(false);
-    }, 1150);
+      onFinish?.();
+    }, 900);
     return () => clearTimeout(timer);
   }, [onFinish]);
-
-  const enterWithSound = (withSound) => {
-    setDone(true);
-    onFinish?.(withSound);
-  };
 
   return (
     <div className={`the-preloader ${done ? 'is-done' : ''}`} aria-hidden={done}>
       <div className="the-preloader__center">
         <div className="the-preloader__circle" />
         <EightPointStar className="the-preloader__star" />
-      </div>
-
-      <div className="the-preloader__bottom">
-        <span style={{ fontSize: '0.85rem', letterSpacing: '0.16em', opacity: 0.75, textTransform: 'uppercase' }}>
-          Birth Marque — Brand · Tech · Studio
-        </span>
-        <div style={{ display: 'flex', gap: '0.75rem' }}>
-          <button
-            type="button"
-            onClick={() => enterWithSound(true)}
-            className="button-main"
-            style={{ padding: '0.55rem 1.15rem', fontSize: '0.8rem' }}
-          >
-            Enter with Sound
-          </button>
-          <button
-            type="button"
-            onClick={() => enterWithSound(false)}
-            className="button-main button-main--filled"
-            style={{ padding: '0.55rem 1.15rem', fontSize: '0.8rem' }}
-          >
-            Skip
-          </button>
-        </div>
       </div>
     </div>
   );
