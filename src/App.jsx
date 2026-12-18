@@ -5,6 +5,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import {
   ArrowUpRight,
   Download,
+  Lightbulb,
   Mail,
   MapPin,
   MessageCircle,
@@ -33,7 +34,6 @@ import {
 } from './data/birthmarqueData';
 
 import LavaLampBgCanvas from './components/LavaLampBgCanvas';
-import HeroBulb from './components/HeroBulb';
 import Preloader from './components/Preloader';
 import Header from './components/Header';
 import StickyFooter, { EqualizerBars } from './components/StickyFooter';
@@ -44,6 +44,7 @@ gsap.registerPlugin(ScrollTrigger);
 export default function App() {
   const [theme, setTheme] = useState('dark');
   const [heroDisappeared, setHeroDisappeared] = useState(false);
+  const [bulbOn, setBulbOn] = useState(false);
   const [stickyHidden, setStickyHidden] = useState(true);
   const [isPlayingAudio, setIsPlayingAudio] = useState(false);
 
@@ -283,9 +284,23 @@ export default function App() {
       </div>
 
       {/* ====================================================================
-          SECTION 1: HERO (Dark Theme, 100vh)
+          SECTION 1: HERO (Dark Theme, 100vh, Interactive Bulb Background)
          ==================================================================== */}
-      <section id="hero" className={`section-hero ${heroDisappeared ? 'is-disappeared' : ''}`}>
+      <section
+        id="hero"
+        className={`section-hero ${heroDisappeared ? 'is-disappeared' : ''} ${bulbOn ? 'is-bulb-on' : ''}`}
+        onClick={() => setBulbOn((prev) => !prev)}
+      >
+        {/* Interactive Edison Bulb Background */}
+        <div className="section-hero__bulb-wrap" aria-hidden="true">
+          <div className="section-hero__bulb-glow" />
+          <img
+            src="./images/hero-bulb.png"
+            alt="Birth Marque Interactive Idea Bulb"
+            className="section-hero__bulb-img"
+          />
+        </div>
+
         <div className="utopia-container section-hero__grid">
           <div className="section-hero__header">
             <h1 className="heading-1">
@@ -296,14 +311,23 @@ export default function App() {
                 <span className="hidden-appear-inner">{BRAND_INFO.headlineLine2}</span>
               </span>
             </h1>
+
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                setBulbOn((prev) => !prev);
+              }}
+              className="section-hero__bulb-hint"
+              aria-pressed={bulbOn}
+            >
+              <Lightbulb size={15} />
+              <span>{bulbOn ? 'Bulb Lit — Click to Dim' : 'Click Bulb to Turn On'}</span>
+            </button>
           </div>
 
-          <div className="section-hero__model">
-            <HeroBulb />
-          </div>
-
-          <div className="section-hero__footer">
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.85rem', flexWrap: 'wrap' }}>
+          <div className="section-hero__footer" onClick={(e) => e.stopPropagation()}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '0.85rem', flexWrap: 'wrap', justifyContent: 'center' }}>
               <button
                 type="button"
                 onClick={() => toggleAudio()}

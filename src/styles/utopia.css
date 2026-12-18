@@ -681,7 +681,7 @@ div[id] {
 }
 
 /* ==========================================================================
-   Hero Section
+   Hero Section (Centered Headline + Interactive Bulb Background)
    ========================================================================== */
 .section-hero {
   position: relative;
@@ -692,46 +692,116 @@ div[id] {
   flex-direction: column;
   justify-content: space-between;
   overflow: hidden;
+  cursor: pointer;
+}
+
+.section-hero__bulb-wrap {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.section-hero__bulb-img {
+  height: min(88vh, 52rem);
+  width: auto;
+  max-width: 92vw;
+  object-fit: contain;
+  mix-blend-mode: screen;
+  filter: brightness(0.26) saturate(0.18) contrast(1.15);
+  transform: scale(0.97);
+  transition: filter 0.7s var(--ease-utopia), transform 0.7s var(--ease-utopia);
+}
+
+.section-hero.is-bulb-on .section-hero__bulb-img {
+  filter: brightness(1.12) saturate(1.18) contrast(1.06);
+  transform: scale(1);
+}
+
+.section-hero__bulb-glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(255, 205, 96, 0.44) 0%,
+    rgba(196, 162, 110, 0.16) 36%,
+    transparent 68%
+  );
+  opacity: 0;
+  transition: opacity 0.7s var(--ease-utopia);
+  pointer-events: none;
+}
+
+.section-hero.is-bulb-on .section-hero__bulb-glow {
+  opacity: 1;
 }
 
 .section-hero__grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr 1fr 1.25fr;
-  grid-template-areas:
-    'header header header model'
-    'footer footer footer footer';
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
   align-items: center;
-  gap: 2rem;
   flex: 1;
+  gap: 2rem;
 }
 
 .section-hero__header {
-  grid-area: header;
-  z-index: 2;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  width: 100%;
+  padding: 2rem 0;
   transition: transform 0.85s var(--ease-utopia), opacity 0.85s ease;
+}
+
+.section-hero__header .heading-1 {
+  text-shadow: 0 6px 32px rgba(0, 0, 0, 0.45);
 }
 
 .section-hero__line2 {
   display: block;
-  padding-left: clamp(2rem, 8vw, 10rem);
+  padding-left: 0;
 }
 
-.section-hero__model {
-  grid-area: model;
-  width: 100%;
-  height: clamp(20rem, 32vw, 34rem);
-  position: relative;
-  transition: transform 0.85s var(--ease-utopia), opacity 0.85s ease;
+.section-hero__bulb-hint {
+  margin-top: 1.5rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.45rem 1rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  background: rgba(16, 10, 7, 0.42);
+  backdrop-filter: blur(8px);
+  font-size: 0.76rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #f7f7f4;
+  transition: background-color 0.4s ease, border-color 0.4s ease;
+}
+
+.section-hero.is-bulb-on .section-hero__bulb-hint {
+  border-color: rgba(255, 215, 130, 0.65);
+  background: rgba(196, 162, 110, 0.25);
 }
 
 .section-hero__footer {
-  grid-area: footer;
+  width: 100%;
   display: flex;
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 1.5rem;
-  padding-top: 2rem;
+  padding-top: 1rem;
   z-index: 2;
   transition: transform 0.85s var(--ease-utopia), opacity 0.85s ease;
 }
@@ -743,9 +813,6 @@ div[id] {
 .section-hero.is-disappeared .section-hero__footer {
   transform: translateY(-1rem);
   opacity: 0;
-}
-.section-hero.is-disappeared .section-hero__model {
-  transform: translateY(3rem) scale(0.9);
 }
 
 .section-hero__ticker {
@@ -762,18 +829,13 @@ div[id] {
   .section-hero {
     padding-bottom: 6rem;
   }
-  .section-hero__grid {
-    grid-template-columns: 1fr;
-    grid-template-areas:
-      'header'
-      'model'
-      'footer';
+  .section-hero__bulb-img {
+    height: min(68vh, 34rem);
+    max-width: 96vw;
   }
-  .section-hero__model {
-    height: 19rem;
-  }
-  .section-hero__line2 {
-    padding-left: 0;
+  .section-hero__footer {
+    justify-content: center;
+    text-align: center;
   }
 }
 
