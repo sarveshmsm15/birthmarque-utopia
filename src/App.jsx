@@ -5,7 +5,6 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import {
   ArrowUpRight,
   Download,
-  Lightbulb,
   Mail,
   MapPin,
   MessageCircle,
@@ -44,9 +43,9 @@ gsap.registerPlugin(ScrollTrigger);
 export default function App() {
   const [theme, setTheme] = useState('dark');
   const [heroDisappeared, setHeroDisappeared] = useState(false);
-  const [bulbOn, setBulbOn] = useState(false);
   const [stickyHidden, setStickyHidden] = useState(true);
   const [isPlayingAudio, setIsPlayingAudio] = useState(false);
+  const [isBulbOn, setIsBulbOn] = useState(false);
 
   const [boostOpen, setBoostOpen] = useState(false);
   const [enquiryOpen, setEnquiryOpen] = useState(false);
@@ -284,25 +283,24 @@ export default function App() {
       </div>
 
       {/* ====================================================================
-          SECTION 1: HERO (Dark Theme, 100vh, Interactive Bulb Background)
+          SECTION 1: HERO (Full-Screen Interactive Bulb + Centered Title)
          ==================================================================== */}
       <section
         id="hero"
-        className={`section-hero ${heroDisappeared ? 'is-disappeared' : ''} ${bulbOn ? 'is-bulb-on' : ''}`}
-        onClick={() => setBulbOn((prev) => !prev)}
+        className={`section-hero ${heroDisappeared ? 'is-disappeared' : ''} ${isBulbOn ? 'is-bulb-on' : ''}`}
+        onClick={() => setIsBulbOn((prev) => !prev)}
       >
-        {/* Interactive Edison Bulb Background */}
-        <div className="section-hero__bulb-wrap" aria-hidden="true">
-          <div className="section-hero__bulb-glow" />
+        <div className="section-hero__bulb-bg" aria-hidden="true">
           <img
             src="./images/hero-bulb.png"
-            alt="Birth Marque Interactive Idea Bulb"
+            alt=""
             className="section-hero__bulb-img"
           />
+          <div className="section-hero__bulb-glow" />
         </div>
 
         <div className="utopia-container section-hero__grid">
-          <div className="section-hero__header">
+          <div className="section-hero__center">
             <h1 className="heading-1">
               <span className="hidden-appear-container">
                 <span className="hidden-appear-inner">{BRAND_INFO.headlineLine1}</span>
@@ -311,19 +309,6 @@ export default function App() {
                 <span className="hidden-appear-inner">{BRAND_INFO.headlineLine2}</span>
               </span>
             </h1>
-
-            <button
-              type="button"
-              onClick={(e) => {
-                e.stopPropagation();
-                setBulbOn((prev) => !prev);
-              }}
-              className="section-hero__bulb-hint"
-              aria-pressed={bulbOn}
-            >
-              <Lightbulb size={15} />
-              <span>{bulbOn ? 'Bulb Lit — Click to Dim' : 'Click Bulb to Turn On'}</span>
-            </button>
           </div>
 
           <div className="section-hero__footer" onClick={(e) => e.stopPropagation()}>

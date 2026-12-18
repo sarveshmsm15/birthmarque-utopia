@@ -681,13 +681,13 @@ div[id] {
 }
 
 /* ==========================================================================
-   Hero Section (Centered Headline + Interactive Bulb Background)
+   Hero Section
    ========================================================================== */
 .section-hero {
   position: relative;
   min-height: 100vh;
   padding-top: 6.5rem;
-  padding-bottom: 2rem;
+  padding-bottom: 2.5rem;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -695,45 +695,41 @@ div[id] {
   cursor: pointer;
 }
 
-.section-hero__bulb-wrap {
+.section-hero__bulb-bg {
   position: absolute;
   inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  pointer-events: none;
-  z-index: 1;
+  z-index: 0;
   overflow: hidden;
+  background: #070504;
 }
 
 .section-hero__bulb-img {
-  height: min(88vh, 52rem);
-  width: auto;
-  max-width: 92vw;
-  object-fit: contain;
-  mix-blend-mode: screen;
-  filter: brightness(0.26) saturate(0.18) contrast(1.15);
-  transform: scale(0.97);
-  transition: filter 0.7s var(--ease-utopia), transform 0.7s var(--ease-utopia);
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  filter: brightness(0.42) contrast(1.08) saturate(0.85);
+  transform: scale(1.03);
+  transition: filter 0.75s var(--ease-utopia), transform 1.1s var(--ease-utopia);
 }
 
 .section-hero.is-bulb-on .section-hero__bulb-img {
-  filter: brightness(1.12) saturate(1.18) contrast(1.06);
+  filter: brightness(1.12) contrast(1.08) saturate(1.25);
   transform: scale(1);
 }
 
 .section-hero__bulb-glow {
   position: absolute;
   inset: 0;
-  background: radial-gradient(
-    circle at 50% 50%,
-    rgba(255, 205, 96, 0.44) 0%,
-    rgba(196, 162, 110, 0.16) 36%,
-    transparent 68%
-  );
-  opacity: 0;
-  transition: opacity 0.7s var(--ease-utopia);
   pointer-events: none;
+  background: radial-gradient(
+    circle at 50% 48%,
+    rgba(255, 200, 90, 0.42) 0%,
+    rgba(196, 162, 110, 0.18) 34%,
+    rgba(7, 5, 4, 0.55) 78%
+  );
+  opacity: 0.18;
+  transition: opacity 0.75s var(--ease-utopia);
 }
 
 .section-hero.is-bulb-on .section-hero__bulb-glow {
@@ -748,13 +744,12 @@ div[id] {
   justify-content: space-between;
   align-items: center;
   flex: 1;
-  gap: 2rem;
+  width: 100%;
 }
 
-.section-hero__header {
+.section-hero__center {
   flex: 1;
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
   text-align: center;
@@ -763,35 +758,12 @@ div[id] {
   transition: transform 0.85s var(--ease-utopia), opacity 0.85s ease;
 }
 
-.section-hero__header .heading-1 {
-  text-shadow: 0 6px 32px rgba(0, 0, 0, 0.45);
+.section-hero__center .heading-1 {
+  text-shadow: 0 8px 36px rgba(0, 0, 0, 0.65);
 }
 
 .section-hero__line2 {
   display: block;
-  padding-left: 0;
-}
-
-.section-hero__bulb-hint {
-  margin-top: 1.5rem;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.45rem 1rem;
-  border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.32);
-  background: rgba(16, 10, 7, 0.42);
-  backdrop-filter: blur(8px);
-  font-size: 0.76rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: #f7f7f4;
-  transition: background-color 0.4s ease, border-color 0.4s ease;
-}
-
-.section-hero.is-bulb-on .section-hero__bulb-hint {
-  border-color: rgba(255, 215, 130, 0.65);
-  background: rgba(196, 162, 110, 0.25);
 }
 
 .section-hero__footer {
@@ -801,12 +773,13 @@ div[id] {
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 1.5rem;
-  padding-top: 1rem;
+  padding-top: 1.5rem;
   z-index: 2;
+  cursor: default;
   transition: transform 0.85s var(--ease-utopia), opacity 0.85s ease;
 }
 
-.section-hero.is-disappeared .section-hero__header {
+.section-hero.is-disappeared .section-hero__center {
   transform: translateY(3rem);
   opacity: 0.15;
 }
@@ -820,18 +793,13 @@ div[id] {
   bottom: -2rem;
   left: 0;
   width: 100%;
-  color: #5e3d2d;
-  opacity: 0.45;
-  z-index: 0;
+  color: rgba(255, 255, 255, 0.14);
+  z-index: 1;
 }
 
 @media (max-width: 1024px) {
   .section-hero {
     padding-bottom: 6rem;
-  }
-  .section-hero__bulb-img {
-    height: min(68vh, 34rem);
-    max-width: 96vw;
   }
   .section-hero__footer {
     justify-content: center;
