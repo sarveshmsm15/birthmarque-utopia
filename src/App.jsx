@@ -1395,10 +1395,25 @@ export default function App() {
               paddingTop: '1.5rem',
               borderTop: '1px solid rgba(255,255,255,0.12)',
               fontSize: '0.82rem',
-              opacity: 0.65,
+              opacity: 0.72,
+              display: 'flex',
+              flexWrap: 'wrap',
+              justifyContent: 'center',
+              gap: '0.5rem 1.25rem',
             }}
           >
-            {BRAND_INFO.copyright}
+            <span>{BRAND_INFO.copyright}.</span>
+            <span>
+              Created by{' '}
+              <a
+                href="https://wildariontechnologies.win/"
+                target="_blank"
+                rel="noreferrer"
+                style={{ textDecoration: 'underline', fontWeight: 500, color: '#e8d5b5' }}
+              >
+                Wildarion Technologies
+              </a>
+            </span>
           </div>
         </div>
       </footer>
