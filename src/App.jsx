@@ -33,7 +33,7 @@ import {
 } from './data/birthmarqueData';
 
 import LavaLampBgCanvas from './components/LavaLampBgCanvas';
-import HeroStar3D from './components/HeroStar3D';
+import HeroBulb from './components/HeroBulb';
 import Preloader from './components/Preloader';
 import Header from './components/Header';
 import StickyFooter, { EqualizerBars } from './components/StickyFooter';
@@ -299,7 +299,7 @@ export default function App() {
           </div>
 
           <div className="section-hero__model">
-            <HeroStar3D />
+            <HeroBulb />
           </div>
 
           <div className="section-hero__footer">
