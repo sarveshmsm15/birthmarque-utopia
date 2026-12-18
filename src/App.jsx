@@ -16,6 +16,7 @@ import {
 import {
   ABOUT_CONTENT,
   ACHIEVEMENTS,
+  ALL_CLIENTS_WALL,
   BRAND_INFO,
   CLIENT_LOGOS,
   CSR_ASSOCIATES,
@@ -1047,8 +1048,8 @@ export default function App() {
                   style={{
                     height: '5.25rem',
                     borderRadius: '0.75rem',
-                    border: '1px solid rgba(8,23,62,0.14)',
-                    background: 'rgba(255,255,255,0.75)',
+                    border: '1px solid rgba(44,29,21,0.16)',
+                    background: 'rgba(255,255,255,0.82)',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
@@ -1064,6 +1065,59 @@ export default function App() {
                   />
                 </div>
               ))}
+            </div>
+
+            {/* Complete 94-Client Gold-on-Obsidian Wall */}
+            <div
+              style={{
+                marginTop: '2rem',
+                padding: 'clamp(1.25rem, 3vw, 2.25rem)',
+                borderRadius: '1.25rem',
+                background: '#160f0b',
+                border: '1px solid rgba(196,162,110,0.35)',
+              }}
+            >
+              <div
+                style={{
+                  fontSize: '0.78rem',
+                  letterSpacing: '0.18em',
+                  color: '#c4a26e',
+                  marginBottom: '1.25rem',
+                  textTransform: 'uppercase',
+                }}
+              >
+                COMPLETE CLIENT PORTFOLIO ({ALL_CLIENTS_WALL.length} BRANDS)
+              </div>
+              <div
+                style={{
+                  display: 'grid',
+                  gridTemplateColumns: 'repeat(auto-fill, minmax(135px, 1fr))',
+                  gap: '0.75rem',
+                }}
+              >
+                {ALL_CLIENTS_WALL.map((brand) => (
+                  <div
+                    key={brand}
+                    style={{
+                      padding: '0.85rem 0.65rem',
+                      borderRadius: '0.6rem',
+                      border: '1px solid rgba(196,162,110,0.18)',
+                      background: 'rgba(157,107,83,0.08)',
+                      color: '#c4a26e',
+                      fontSize: '0.76rem',
+                      fontWeight: 600,
+                      letterSpacing: '0.07em',
+                      textAlign: 'center',
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      minHeight: '3.25rem',
+                    }}
+                  >
+                    {brand}
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
 
