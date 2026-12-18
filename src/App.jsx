@@ -16,9 +16,8 @@ import {
 import {
   ABOUT_CONTENT,
   ACHIEVEMENTS,
-  ALL_CLIENTS_WALL,
+  ALL_CLIENTS_LOGOS,
   BRAND_INFO,
-  CLIENT_LOGOS,
   CSR_ASSOCIATES,
   EBOOK_BANNER,
   INDUSTRIES,
@@ -1021,100 +1020,52 @@ export default function App() {
             </div>
           </div>
 
-          {/* Our Clients (20 Client Logos) */}
+          {/* Our Clients (All 94 Official Gold Logos) */}
           <div style={{ marginTop: '7rem' }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', flexWrap: 'wrap', gap: '1rem', marginBottom: '2.25rem' }}>
-              <div>
-                <h3 className="heading-3">Our Clients</h3>
-                <p className="par-2" style={{ opacity: 0.75 }}>
-                  Now you can see how trustworthy we are!
+            <div
+              style={{
+                padding: 'clamp(2rem, 5vw, 4rem) clamp(1.5rem, 4vw, 3.5rem)',
+                borderRadius: '1.5rem',
+                background: '#0b0908',
+                color: '#f7f7f4',
+                border: '1px solid rgba(196,162,110,0.3)',
+                boxShadow: '0 25px 70px rgba(0,0,0,0.25)',
+              }}
+            >
+              <div style={{ textAlign: 'center', maxWidth: '46rem', margin: '0 auto 3.5rem' }}>
+                <h3 className="heading-2" style={{ color: '#e8d5b5', letterSpacing: '0.04em' }}>
+                  OUR CLIENTS
+                </h3>
+                <p className="par-2" style={{ opacity: 0.85, marginTop: '0.75rem' }}>
+                  We are honoured to showcase the brilliant brands that have provided us the opportunity to present our talents to the world.
                 </p>
               </div>
-              <a href="#about" className="button-main button-main--filled">
-                Know More about us
-              </a>
-            </div>
 
-            <div
-              style={{
-                display: 'grid',
-                gridTemplateColumns: 'repeat(auto-fill, minmax(145px, 1fr))',
-                gap: '1rem',
-              }}
-            >
-              {CLIENT_LOGOS.map((client) => (
-                <div
-                  key={client.name}
-                  style={{
-                    height: '5.25rem',
-                    borderRadius: '0.75rem',
-                    border: '1px solid rgba(44,29,21,0.16)',
-                    background: 'rgba(255,255,255,0.82)',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    padding: '0.85rem',
-                  }}
-                  title={client.name}
-                >
-                  <img
-                    src={`https://birthmarque.com/images/clients/grey-color/${client.file}`}
-                    alt={client.name}
-                    loading="lazy"
-                    style={{ maxHeight: '2.6rem', maxWidth: '100%', objectFit: 'contain' }}
-                  />
-                </div>
-              ))}
-            </div>
-
-            {/* Complete 94-Client Gold-on-Obsidian Wall */}
-            <div
-              style={{
-                marginTop: '2rem',
-                padding: 'clamp(1.25rem, 3vw, 2.25rem)',
-                borderRadius: '1.25rem',
-                background: '#160f0b',
-                border: '1px solid rgba(196,162,110,0.35)',
-              }}
-            >
-              <div
-                style={{
-                  fontSize: '0.78rem',
-                  letterSpacing: '0.18em',
-                  color: '#c4a26e',
-                  marginBottom: '1.25rem',
-                  textTransform: 'uppercase',
-                }}
-              >
-                COMPLETE CLIENT PORTFOLIO ({ALL_CLIENTS_WALL.length} BRANDS)
-              </div>
-              <div
-                style={{
-                  display: 'grid',
-                  gridTemplateColumns: 'repeat(auto-fill, minmax(135px, 1fr))',
-                  gap: '0.75rem',
-                }}
-              >
-                {ALL_CLIENTS_WALL.map((brand) => (
+              <div className="clients-wall-grid">
+                {ALL_CLIENTS_LOGOS.map((src, idx) => (
                   <div
-                    key={brand}
+                    key={src}
                     style={{
-                      padding: '0.85rem 0.65rem',
-                      borderRadius: '0.6rem',
-                      border: '1px solid rgba(196,162,110,0.18)',
-                      background: 'rgba(157,107,83,0.08)',
-                      color: '#c4a26e',
-                      fontSize: '0.76rem',
-                      fontWeight: 600,
-                      letterSpacing: '0.07em',
-                      textAlign: 'center',
+                      width: '100%',
+                      height: '3.75rem',
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'center',
-                      minHeight: '3.25rem',
                     }}
                   >
-                    {brand}
+                    <img
+                      src={src}
+                      alt={`Birth Marque client ${idx + 1}`}
+                      loading="lazy"
+                      style={{
+                        maxWidth: '100%',
+                        maxHeight: '3.1rem',
+                        width: 'auto',
+                        height: 'auto',
+                        objectFit: 'contain',
+                        transition: 'transform 0.35s ease',
+                      }}
+                    />
                   </div>
                 ))}
               </div>

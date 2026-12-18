@@ -317,8 +317,43 @@ button {
   left: 0;
   width: 100%;
   z-index: 1000;
-  padding: 1.5rem 0;
-  transition: padding 0.4s var(--ease-utopia), background-color 0.4s ease;
+  padding: 1.15rem 0;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  background: rgba(157, 107, 83, 0.55);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  transition: padding 0.4s var(--ease-utopia), background-color 0.4s ease, border-color 0.4s ease;
+}
+
+.--theme-light .the-header {
+  background: rgba(247, 247, 244, 0.78);
+  border-bottom: 1px solid rgba(44, 29, 21, 0.1);
+}
+
+section[id],
+div[id] {
+  scroll-margin-top: 6rem;
+}
+
+.clients-wall-grid {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 2.25rem 1.75rem;
+  align-items: center;
+  justify-items: center;
+}
+
+@media (max-width: 1200px) {
+  .clients-wall-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .clients-wall-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem 1rem;
+  }
 }
 
 .the-header__inner {
