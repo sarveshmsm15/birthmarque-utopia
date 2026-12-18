@@ -843,8 +843,9 @@ export default function App() {
               marginTop: '8rem',
               padding: '2.5rem',
               borderRadius: '1.25rem',
-              border: '1px solid rgba(8,23,62,0.2)',
-              background: 'rgba(255,255,255,0.6)',
+              border: '1px solid rgba(44,29,21,0.2)',
+              background: 'rgba(255,255,255,0.78)',
+              color: '#2c1d15',
               display: 'grid',
               gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))',
               alignItems: 'center',
@@ -903,8 +904,9 @@ export default function App() {
                   style={{
                     borderRadius: '1rem',
                     overflow: 'hidden',
-                    border: '1px solid rgba(8,23,62,0.16)',
-                    background: 'rgba(255,255,255,0.65)',
+                    border: '1px solid rgba(44,29,21,0.16)',
+                    background: 'rgba(255,255,255,0.82)',
+                    color: '#2c1d15',
                     display: 'flex',
                     flexDirection: 'column',
                   }}
@@ -986,8 +988,9 @@ export default function App() {
                   style={{
                     borderRadius: '1rem',
                     overflow: 'hidden',
-                    border: '1px solid rgba(8,23,62,0.16)',
-                    background: 'rgba(255,255,255,0.68)',
+                    border: '1px solid rgba(44,29,21,0.16)',
+                    background: 'rgba(255,255,255,0.82)',
+                    color: '#2c1d15',
                     display: 'flex',
                     flexDirection: 'column',
                   }}
@@ -1073,9 +1076,9 @@ export default function App() {
           </div>
 
           {/* Don't take our Word for it / Trust our Customers (9 Written Testimonials) */}
-          <div id="cases-end-trigger" style={{ marginTop: '7rem' }}>
+          <div style={{ marginTop: '7rem' }}>
             <div style={{ marginBottom: '2.25rem' }}>
-              <div style={{ fontSize: '0.8rem', letterSpacing: '0.16em', opacity: 0.65 }}>TRUST OUR CUSTOMERS</div>
+              <div style={{ fontSize: '0.8rem', letterSpacing: '0.16em', opacity: 0.72 }}>TRUST OUR CUSTOMERS</div>
               <h3 className="heading-3">Don&apos;t take our Word for it</h3>
             </div>
 
@@ -1092,8 +1095,9 @@ export default function App() {
                   style={{
                     padding: '1.5rem',
                     borderRadius: '1rem',
-                    border: '1px solid rgba(8,23,62,0.16)',
-                    background: 'rgba(255,255,255,0.7)',
+                    border: '1px solid rgba(44,29,21,0.16)',
+                    background: 'rgba(255,255,255,0.85)',
+                    color: '#2c1d15',
                     display: 'flex',
                     flexDirection: 'column',
                     justifyContent: 'space-between',
@@ -1106,8 +1110,8 @@ export default function App() {
                         display: 'inline-block',
                         padding: '0.25rem 0.7rem',
                         borderRadius: '999px',
-                        background: '#08173e',
-                        color: '#ffffff',
+                        background: '#2c1d15',
+                        color: '#f7f7f4',
                         fontSize: '0.75rem',
                         fontWeight: 600,
                         marginBottom: '0.85rem',
@@ -1115,7 +1119,7 @@ export default function App() {
                     >
                       {t.badge}
                     </span>
-                    <p className="par-4" style={{ opacity: 0.85 }}>
+                    <p className="par-4" style={{ opacity: 0.88 }}>
                       &ldquo;{t.quote}&rdquo;
                     </p>
                   </div>
@@ -1127,13 +1131,14 @@ export default function App() {
                     />
                     <div>
                       <div style={{ fontWeight: 600, fontSize: '0.92rem' }}>{t.author}</div>
-                      <div style={{ fontSize: '0.8rem', opacity: 0.65 }}>{t.company}</div>
+                      <div style={{ fontSize: '0.8rem', opacity: 0.7 }}>{t.company}</div>
                     </div>
                   </div>
                 </div>
               ))}
             </div>
           </div>
+          <div id="cases-end-trigger" style={{ height: '1px' }} />
         </div>
       </section>
 
